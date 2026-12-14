@@ -33,4 +33,9 @@ public class PreparatoryTest {
         assertEquals(2, numbers.size(), "Должно быть успешно преобразовано ровно 2 числа");
         assertNotNull(capturedException, "Должно было быть перехвачено исключение NumberFormatException");
     }
+
+    @Test
+    void rejectsBadInteger() {
+        assertThrows(NumberFormatException.class, () -> Integer.parseInt("bad"));
+    }
 }
