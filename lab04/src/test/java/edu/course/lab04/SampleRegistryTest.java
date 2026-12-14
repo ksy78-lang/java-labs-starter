@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SampleRegistryTest {
 
+    // 1. Два разных экземпляра логически равного ключа находят одно значение
     @Test
     public void testLogicalEqualityFindsSameValue() {
         SampleRegistry registry = new SampleRegistry();
@@ -19,6 +20,7 @@ public class SampleRegistryTest {
         assertEquals(sample, registry.get(key2));
     }
 
+    // 2. Повторное добавление с равным ключом заменяет значение и не увеличивает размер
     @Test
     public void testPutWithEqualKeyReplacesValue() {
         SampleRegistry registry = new SampleRegistry();
@@ -35,6 +37,7 @@ public class SampleRegistryTest {
         assertEquals(sample2, registry.get(key1));
     }
 
+    // 3. Два неравных ключа с намеренно одинаковым hashCode сохраняют разные значения
     @Test
     public void testHashCollisionSavesDifferentValues() {
         SampleRegistry registry = new SampleRegistry();
@@ -56,6 +59,7 @@ public class SampleRegistryTest {
         assertEquals(sample2, registry.get(key2));
     }
 
+    // 4. Сравнение с null и объектом другого типа возвращает false
     @Test
     public void testEqualsWithNullAndDifferentType() {
         SampleId key = new SampleId("Iris", 1);
@@ -64,6 +68,7 @@ public class SampleRegistryTest {
         assertNotEquals("Просто строка", key);
     }
 
+    // 5. Проблема изменяемого ключа
     class MutableSampleId {
         String datasetName;
         int id;
@@ -94,8 +99,10 @@ public class SampleRegistryTest {
         
         map.put(badKey, new DataSample(new double[]{0.5}));
         
+        // Намеренно меняем поле ключа ПОСЛЕ сохранения в структуру
         badKey.id = 99;
-    
+        
+        // Коллекция ищет объект по новому хешу в другой корзине и не находит его
         assertNull(map.get(badKey));
     }
 }
