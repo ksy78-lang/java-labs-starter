@@ -89,4 +89,16 @@ void keepsMatchingObservationsInInputOrder() {
     assertEquals(List.of(cat, bird), result);
 }
 
+    @Test
+    void averagesFeatureCountBySource() {
+        var photos = List.of(
+                new Observation("READY", "cat", "camera", 32),
+                new Observation("READY", "dog", "camera", 33),
+                new Observation("WAITING", "bird", "archive", 64)
+        );
+
+        var result = DataAnalytics.averageFeatureCountBySource(photos);
+
+        assertEquals(Map.of("camera", 32.5, "archive", 64.0), result);
+    }
 }

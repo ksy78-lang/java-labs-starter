@@ -47,4 +47,11 @@ public static List<Observation> sortByFeatureCountAndLabel(List<Observation> pho
             .toList();
 }
 
+    public static Map<String, Double> averageFeatureCountBySource(List<Observation> photos) {
+        return photos.stream()
+                .collect(Collectors.groupingBy(
+                        photo -> photo.source(),
+                        Collectors.averagingInt(photo -> photo.featureCount())
+                ));
+    }
 }
